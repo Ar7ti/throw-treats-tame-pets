@@ -1,0 +1,43 @@
+--!strict
+-- Logic/Animals (block C): sell price, size tags, EQUIP BEST.
+local T = require("./T")
+local Animals = require("../src/shared/Logic/Animals")
+local Config = require("../src/shared/Config/Animals")
+
+T.test("Animals.SellPrice: SellIncomeSeconds of income, floored, junk sells for 0", function()
+	T.eq(Animals.SellPrice(373), math.floor(373 * Config.SellIncomeSeconds), "rate x seconds")
+	T.eq(Animals.SellPrice(0), 0, "zero")
+	T.eq(Animals.SellPrice(-5), 0, "negative")
+	T.eq(Animals.SellPrice(0 / 0), 0, "NaN")
+end)
+
+T.test("Animals.SizeTag: biggest tag first, small pets have none", function()
+	T.eq(Animals.SizeTag(8), "HUGE", "8")
+	T.eq(Animals.SizeTag(3), "LARGE", "3")
+	T.eq(Animals.SizeTag(1.6), "BIG", "1.6")
+	T.eq(Animals.SizeTag(1), nil, "1")
+end)
+
+T.test("Animals.BestPlot: fills free slots, swaps worse plot pets out, nil when already best", function()
+	local rates = { ["1"] = 10, ["2"] = 50, ["3"] = 30, ["4"] = 5 }
+	local remove, place = Animals.BestPlot(rates, {}, 2)
+	T.eq(#(remove :: any), 0, "nothing to remove from an empty plot")
+	T.eq((place :: any)[1], "2", "best first")
+	T.eq((place :: any)[2], "3", "second best")
+	remove, place = Animals.BestPlot(rates, { ["1"] = "1", ["2"] = "4" }, 2)
+	T.eq(#(remove :: any), 2, "both worse pets leave")
+	T.eq(#(place :: any), 2, "both best pets come")
+	remove, place = Animals.BestPlot(rates, { ["1"] = "2", ["2"] = "3" }, 2)
+	T.eq(remove, nil, "already best")
+	T.eq(place, nil, "already best")
+	remove, place = Animals.BestPlot(rates, { ["1"] = "2" }, 6)
+	T.eq(#(place :: any), 3, "room for all: the other three come")
+end)
+
+T.test("Sell all unused protects plot, held and hotbar pets", function()
+	local used = Animals.InUse({ ["1"] = "1" }, { ["1"] = "2" }, "3")
+	local uids, total, quote = Animals.UnusedQuote({ ["1"] = 90, ["2"] = 8, ["3"] = 7, ["4"] = 2, ["5"] = 3 }, used)
+	T.eq(#uids, 2)
+	T.eq(quote, "4,5")
+	T.eq(total, Animals.SellPrice(2) + Animals.SellPrice(3))
+end)

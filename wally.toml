@@ -1,0 +1,16 @@
+[package]
+name = "ar7ti/throw-treats"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+
+# Same toolchain and packages as my earlier game, Tower-Defence-Game.
+# TopbarPlus (MPL-2.0) for the Settings gear in the Roblox top bar (Roblox has no official API).
+# DataServiceTyped brings ProfileStore (lm-loleris/profilestore@1.0.3) and Signal as its own dependencies.
+[dependencies]
+Networker = "leifstout/networker@0.3.1"
+Promise = "evaera/promise@4.0.0"
+React = "jsdotlua/react@17.2.1"
+ReactRoblox = "jsdotlua/react-roblox@17.2.1"
+DataServiceTyped = "leifstout/dataservicetyped@=1.0.5"
+TopbarPlus = "1foreverhd/topbarplus@3.5.0"

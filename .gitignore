@@ -1,0 +1,17 @@
+# Roblox place files and Studio locks
+/*.rbxl
+/*.rbxlx
+/*.rbxl.lock
+/*.rbxlx.lock
+
+# Generated
+sourcemap.json
+Packages/
+ServerPackages/
+/build/
+*.rbxm
+!assets/animations/*.rbxm
+
+.DS_Store
+__pycache__/
+.env

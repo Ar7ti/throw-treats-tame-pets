@@ -1,0 +1,29 @@
+{
+  "name": "Throw Treats",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Packages": {
+        "$path": "Packages"
+      }
+    },
+    "ServerScriptService": {
+      "Game": {
+        "$path": "src/game/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Game": {
+          "$path": "src/game/client"
+        },
+        "ZoneAtmosphere": {
+          "$path": "src/game/place/ZoneAtmosphere.client.luau"
+        }
+      }
+    }
+  }
+}
